@@ -1,0 +1,11 @@
+ideas = {
+	hidden_ideas = {
+		custom_fast_raids_idea = {
+			allowed = { always = yes }
+			removal_cost = -1
+			modifier = {
+				raid_preparation_time = -0.80
+			}
+		}
+	}
+}

@@ -1,0 +1,42 @@
+# Путь файла: common/on_actions/player_buff_on_actions.txt
+on_actions = {
+    # Выдача баффа снабжения игроку в первый день игры
+    on_startup = {
+        effect = {
+            every_country = {
+                limit = { is_ai = no }
+                add_ideas = player_ultimate_buff
+            }
+        }
+    }
+
+    # Подстраховка при старте гражданской войны (чтобы бафф не пропал при расколе)
+    on_civil_war_originator = {
+        effect = {
+            if = {
+                limit = { is_ai = no }
+                add_ideas = player_ultimate_buff
+            }
+        }
+    }
+
+    # Ежедневная проверка: гарантирует, что бафф есть ТОЛЬКО у человека, а у ИИ его нет
+    on_daily = {
+        effect = {
+            every_country = {
+                limit = {
+                    is_ai = yes
+                    has_idea = player_ultimate_buff
+                }
+                remove_ideas = player_ultimate_buff
+            }
+            every_country = {
+                limit = {
+                    is_ai = no
+                    NOT = { has_idea = player_ultimate_buff }
+                }
+                add_ideas = player_ultimate_buff
+            }
+        }
+    }
+}

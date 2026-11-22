@@ -1,0 +1,102 @@
+custom_diplomacy_rules_category = {
+
+	# --- ОТПРАВКА ДОБРОВОЛЬЦЕВ ---
+	enable_volunteers_rule = {
+		icon = generic_army_support
+		allowed = { always = yes }
+		visible = {
+			NOT = { has_country_flag = custom_volunteers_enabled }
+		}
+		complete_effect = {
+			set_country_flag = custom_volunteers_enabled
+			set_rule = { can_send_volunteers = yes }
+		}
+	}
+
+	disable_volunteers_rule = {
+		icon = generic_army_support
+		allowed = { always = yes }
+		visible = {
+			has_country_flag = custom_volunteers_enabled
+		}
+		complete_effect = {
+			clr_country_flag = custom_volunteers_enabled
+			set_rule = { can_send_volunteers = no }
+		}
+	}
+
+	# --- СОЗДАНИЕ АЛЬЯНСОВ ---
+	enable_factions_rule = {
+		icon = generic_political_discourse
+		allowed = { always = yes }
+		visible = {
+			NOT = { has_country_flag = custom_factions_enabled }
+		}
+		complete_effect = {
+			set_country_flag = custom_factions_enabled
+			set_rule = { can_create_factions = yes }
+		}
+	}
+
+	disable_factions_rule = {
+		icon = generic_political_discourse
+		allowed = { always = yes }
+		visible = {
+			has_country_flag = custom_factions_enabled
+		}
+		complete_effect = {
+			clr_country_flag = custom_factions_enabled
+			set_rule = { can_create_factions = no }
+		}
+	}
+
+	# --- АТАКИ КАМИКАДЗЕ ---
+	enable_kamikaze_rule = {
+		icon = generic_air
+		allowed = { always = yes }
+		visible = {
+			NOT = { has_country_flag = custom_kamikaze_enabled }
+		}
+		complete_effect = {
+			set_country_flag = custom_kamikaze_enabled
+			set_rule = { can_use_kamikaze_pilots = yes }
+		}
+	}
+
+	disable_kamikaze_rule = {
+		icon = generic_air
+		allowed = { always = yes }
+		visible = {
+			has_country_flag = custom_kamikaze_enabled
+		}
+		complete_effect = {
+			clr_country_flag = custom_kamikaze_enabled
+			set_rule = { can_use_kamikaze_pilots = no }
+		}
+	}
+
+	# --- БЫСТРАЯ ПОДГОТОВКА К НАЛЁТАМ ---
+	enable_fast_raids_rule = {
+		icon = generic_air
+		allowed = { always = yes }
+		visible = {
+			NOT = { has_country_flag = custom_fast_raids_enabled }
+		}
+		complete_effect = {
+			set_country_flag = custom_fast_raids_enabled
+			add_ideas = custom_fast_raids_idea
+		}
+	}
+
+	disable_fast_raids_rule = {
+		icon = generic_air
+		allowed = { always = yes }
+		visible = {
+			has_country_flag = custom_fast_raids_enabled
+		}
+		complete_effect = {
+			clr_country_flag = custom_fast_raids_enabled
+			remove_ideas = custom_fast_raids_idea
+		}
+	}
+}

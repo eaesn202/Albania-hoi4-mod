@@ -1,0 +1,240 @@
+ideas = {
+	country = {
+		ALB_anti_britain_idea = {
+			picture = generic_infantry_bonus
+			allowed = {
+				always = yes
+			}
+			targeted_modifier = {
+				tag = ENG
+				attack_bonus_against = 0.15
+				defense_bonus_against = 0.10
+			}
+		}
+
+		ALB_air_idea = {
+			picture = generic_air_bonus
+			allowed = {
+				always = yes
+			}
+			modifier = {
+				air_attack_factor = 0.10
+				air_agility_factor = 0.10
+				air_ace_generation_chance_factor = 0.15
+				experience_gain_air_factor = 0.10
+			}
+		}
+
+		ALB_air_idea_2 = {
+			name = ALB_air_idea
+			picture = generic_air_bonus
+			allowed = {
+				always = yes
+			}
+			modifier = {
+				air_attack_factor = 0.10
+				air_agility_factor = 0.10
+				air_ace_generation_chance_factor = 0.15
+				experience_gain_air_factor = 0.10
+				air_cas_present_factor = 0.15
+				air_strategic_bomber_bombing_factor = 0.15
+			}
+		}
+
+		ALB_soviet_air_mission = {
+			picture = generic_air_bonus
+			allowed = {
+				always = yes
+			}
+			modifier = {
+				air_attack_factor = 0.15
+				air_defence_factor = 0.15
+				air_agility_factor = 0.15
+				air_range_factor = 0.20
+				air_superiority_efficiency = 0.15
+				communism_drift = 0.05
+			}
+		}
+
+		ALB_fortress_albania = {
+			picture = generic_fortify_the_borders
+			allowed = {
+				always = yes
+			}
+			modifier = {
+				army_core_defence_factor = 0.15
+				max_dig_in = 5
+				dig_in_speed_factor = 0.20
+			}
+		}
+
+		ALB_fortress_albania_2 = {
+			name = ALB_fortress_albania
+			picture = generic_fortify_the_borders
+			allowed = {
+				always = yes
+			}
+			modifier = {
+				army_core_defence_factor = 0.25
+				army_core_attack_factor = 0.15
+				max_dig_in = 8
+				dig_in_speed_factor = 0.30
+				out_of_supply_factor = -0.25
+			}
+			targeted_modifier = {
+				tag = ITA
+				attack_bonus_against = 0.15
+				defense_bonus_against = 0.20
+			}
+		}
+
+		ALB_army_idea = {
+			picture = generic_infantry_bonus
+			allowed = {
+				always = yes
+			}
+			modifier = {
+				army_org_factor = 0.10
+				army_attack_factor = 0.08
+				army_defence_factor = 0.08
+				army_morale_factor = 0.10
+				experience_gain_army_factor = 0.15
+			}
+		}
+
+		ALB_army_idea_2 = {
+			name = ALB_army_idea
+			picture = generic_infantry_bonus
+			allowed = {
+				always = yes
+			}
+			modifier = {
+				army_org_factor = 0.15
+				army_attack_factor = 0.15
+				army_defence_factor = 0.15
+				army_morale_factor = 0.15
+				experience_gain_army_factor = 0.20
+				conscription = 0.025
+				planning_speed = 0.20
+				training_time_factor = -0.15
+			}
+		}
+
+		ALB_invincible_army = {
+			picture = generic_army_war_college
+			allowed = {
+				always = yes
+			}
+			modifier = {
+				breakthrough_factor = 0.15
+				army_speed_factor = 0.10
+				supply_consumption_factor = -0.15
+				max_planning = 0.15
+			}
+		}
+
+		ALB_royal_guard_idea = {
+			picture = generic_monarchism
+			allowed = {
+				always = yes
+			}
+			modifier = {
+				political_power_factor = 0.15
+				neutrality_drift = 0.05
+				stability_factor = 0.10
+				army_defence_factor = 0.10
+				production_speed_buildings_factor = 0.10
+			}
+		}
+
+		ALB_five_year_plan_idea = {
+			picture = generic_production_bonus
+			allowed = {
+				always = yes
+			}
+			modifier = {
+				production_speed_industrial_complex_factor = 0.15
+				production_speed_arms_factory_factor = 0.15
+				industrial_capacity_factory = 0.15
+				communism_drift = 0.03
+			}
+		}
+
+		ALB_dispersed_industry_idea = {
+			picture = generic_goods_red_bonus
+			allowed = {
+				always = yes
+			}
+			modifier = {
+				production_factory_efficiency_gain_factor = 0.15
+				line_change_production_efficiency_factor = 0.20
+				industry_air_damage_factor = -0.25
+				global_building_slots_factor = 0.20
+				democratic_drift = 0.03
+			}
+		}
+
+		ALB_air_defense_idea = {
+			picture = generic_air_defense
+			allowed = {
+				always = yes
+			}
+			modifier = {
+				air_intercept_efficiency = 0.20
+				static_anti_air_damage_factor = 0.15
+				industry_air_damage_factor = -0.15
+			}
+		}
+
+		ALB_domestic_air_design_idea = {
+			picture = generic_air_manufacturer_1
+			allowed = {
+				always = yes
+			}
+			modifier = {
+				industrial_capacity_factory = 0.10
+			}
+			equipment_bonus = {
+				small_plane_airframe = {
+					build_cost_ic = -0.15
+					instant = yes
+				}
+				fighter_equipment = {
+					build_cost_ic = -0.15
+					instant = yes
+				}
+				CAS_equipment = {
+					build_cost_ic = -0.15
+					instant = yes
+				}
+			}
+		}
+
+		ALB_sky_masters_idea = {
+			picture = generic_air_bonus
+			allowed = {
+				always = yes
+			}
+			modifier = {
+				air_superiority_efficiency = 0.15
+				air_cas_efficiency = 0.15
+				air_escort_efficiency = 0.20
+				air_accidents_factor = -0.20
+			}
+		}
+
+		ALB_adriatic_hegemon_idea = {
+			picture = generic_navy_bonus
+			allowed = {
+				always = yes
+			}
+			modifier = {
+				industrial_capacity_dockyard = 0.20
+				production_speed_dockyard_factor = 0.20
+				naval_damage_factor = 0.15
+				naval_defense_factor = 0.15
+				naval_detection = 0.20
+			}
+		}
+	}
+}

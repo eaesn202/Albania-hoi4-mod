@@ -1,0 +1,27 @@
+characters = {
+	ALB_shefqet_verlaci_air = {
+		name = "Шефкет Верладжи"
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_air_europe_1"
+			}
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = ALB_shefqet_verlaci_air_chief
+			allowed = {
+				original_tag = ALB
+			}
+			visible = {
+				has_completed_focus = ALB_vvc_academy
+			}
+			traits = {
+				air_chief_reform_3
+			}
+			cost = 50
+			ai_will_do = {
+				factor = 10
+			}
+		}
+	}
+}

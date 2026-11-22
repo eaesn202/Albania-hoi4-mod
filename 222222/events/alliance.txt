@@ -1,0 +1,152 @@
+add_namespace = albania_comm_alliance
+
+# 1. Приглашение балканской стране в Балканский Интернационал
+country_event = {
+	id = albania_comm_alliance.1
+	title = albania_comm_alliance.1.t
+	desc = albania_comm_alliance.1.d
+	picture = GFX_report_event_generic_sign_treaty2
+
+	is_triggered_only = yes
+
+	# Вариант А: Вступить в социалистический альянс
+	option = {
+		name = albania_comm_alliance.1.a
+		ai_chance = {
+			base = 70
+			modifier = {
+				factor = 3.0
+				has_government = communism
+			}
+			modifier = {
+				factor = 0.2
+				has_opinion = { target = ALB value < -30 }
+			}
+		}
+		ALB = {
+			add_to_faction = ROOT
+			country_event = { id = albania_comm_alliance.2 hours = 2 }
+		}
+	}
+
+	# Вариант Б: Отказать
+	option = {
+		name = albania_comm_alliance.1.b
+		ai_chance = {
+			base = 30
+		}
+		ALB = {
+			country_event = { id = albania_comm_alliance.3 hours = 2 }
+		}
+	}
+}
+
+# 2. Ответ для Албании: Страна вступила в альянс
+country_event = {
+	id = albania_comm_alliance.2
+	title = albania_comm_alliance.2.t
+	desc = albania_comm_alliance.2.d
+	picture = GFX_report_event_generic_sign_treaty1
+
+	is_triggered_only = yes
+
+	option = {
+		name = albania_comm_alliance.2.a
+		add_political_power = 25
+	}
+}
+
+# 3. Ответ для Албании: Страна отказалась
+country_event = {
+	id = albania_comm_alliance.3
+	title = albania_comm_alliance.3.t
+	desc = albania_comm_alliance.3.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+
+	option = {
+		name = albania_comm_alliance.3.a
+		create_wargoal = {
+			type = puppet_wargoal_focus
+			target = FROM
+		}
+	}
+}
+
+# 4. Ивент для союзника по альянсу: Предложение о полной интеграции
+country_event = {
+	id = albania_comm_alliance.4
+	title = albania_comm_alliance.4.t
+	desc = albania_comm_alliance.4.d
+	picture = GFX_report_event_generic_sign_treaty2
+
+	is_triggered_only = yes
+
+	# Вариант А: Согласиться на вхождение в состав Албании
+	option = {
+		name = albania_comm_alliance.4.a
+		ai_chance = {
+			base = 75
+			modifier = {
+				factor = 2.0
+				is_subject_of = ALB
+			}
+			modifier = {
+				factor = 0.2
+				has_opinion = { target = ALB value < -20 }
+			}
+		}
+		every_owned_state = {
+			limit = { is_core_of = ROOT }
+			add_core_of = ALB
+		}
+		ALB = {
+			country_event = { id = albania_comm_alliance.5 hours = 2 }
+			annex_country = {
+				target = ROOT
+				transfer_troops = yes
+			}
+		}
+	}
+
+	# Вариант Б: Отказаться от интеграции (ничего не происходит)
+	option = {
+		name = albania_comm_alliance.4.b
+		ai_chance = {
+			base = 25
+		}
+		ALB = {
+			country_event = { id = albania_comm_alliance.6 hours = 2 }
+		}
+	}
+}
+
+# 5. Ответ для Албании: Союзник вошел в состав страны
+country_event = {
+	id = albania_comm_alliance.5
+	title = albania_comm_alliance.5.t
+	desc = albania_comm_alliance.5.d
+	picture = GFX_report_event_generic_sign_treaty1
+
+	is_triggered_only = yes
+
+	option = {
+		name = albania_comm_alliance.5.a
+		add_political_power = 25
+	}
+}
+
+# 6. Ответ для Албании: Союзник отказался от интеграции
+country_event = {
+	id = albania_comm_alliance.6
+	title = albania_comm_alliance.6.t
+	desc = albania_comm_alliance.6.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+
+	option = {
+		name = albania_comm_alliance.6.a
+	}
+}

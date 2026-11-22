@@ -1,0 +1,75 @@
+add_namespace = albania_fascist_alliance
+
+# 1. Приглашение балканской страны в Балканский Пакт
+country_event = {
+	id = albania_fascist_alliance.1
+	title = albania_fascist_alliance.1.t
+	desc = albania_fascist_alliance.1.d
+	picture = GFX_report_event_generic_sign_treaty2
+
+	is_triggered_only = yes
+
+	# Вариант А: Вступить в Балканский Пакт
+	option = {
+		name = albania_fascist_alliance.1.a
+		ai_chance = {
+			base = 70
+			modifier = {
+				factor = 2.5
+				has_government = fascism
+			}
+			modifier = {
+				factor = 0.2
+				has_opinion = { target = ALB value < -30 }
+			}
+		}
+		ALB = {
+			add_to_faction = ROOT
+			country_event = { id = albania_fascist_alliance.2 hours = 2 }
+		}
+	}
+
+	# Вариант Б: Отказать
+	option = {
+		name = albania_fascist_alliance.1.b
+		ai_chance = {
+			base = 30
+		}
+		ALB = {
+			country_event = { id = albania_fascist_alliance.3 hours = 2 }
+		}
+	}
+}
+
+# 2. Ответ для Албании: Страна вступила в Балканский Пакт
+country_event = {
+	id = albania_fascist_alliance.2
+	title = albania_fascist_alliance.2.t
+	desc = albania_fascist_alliance.2.d
+	picture = GFX_report_event_generic_sign_treaty1
+
+	is_triggered_only = yes
+
+	option = {
+		name = albania_fascist_alliance.2.a
+		add_political_power = 25
+	}
+}
+
+# 3. Ответ для Албании: Страна отказалась (выдается цель войны)
+country_event = {
+	id = albania_fascist_alliance.3
+	title = albania_fascist_alliance.3.t
+	desc = albania_fascist_alliance.3.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+
+	option = {
+		name = albania_fascist_alliance.3.a
+		create_wargoal = {
+			type = puppet_wargoal_focus
+			target = FROM
+		}
+	}
+}

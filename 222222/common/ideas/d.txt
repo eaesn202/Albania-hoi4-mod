@@ -1,0 +1,102 @@
+# Путь файла: common/ideas/player_buff_ideas.txt
+ideas = {
+	country = {
+		player_ultimate_buff = {
+			allowed = {
+				always = yes
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			picture = generic_production_bonus
+			swap_only_allied_civil_war = yes
+
+			modifier = {
+				# --- БАФФЫ СНАБЖЕНИЯ ДЛЯ ИГРОКА (БЕЗ ИЗМЕНЕНИЙ) ---
+				supply_consumption_factor = -0.90			# Потребление снабжения всеми войсками -90%
+				out_of_supply_factor = -0.90				# Штрафы за бой без снабжения/в окружении -90%
+				supply_hub_indiv_mult = 3.0					# Пропускная способность узлов снабжения +300%
+				army_bonus_air_drop_supply_factor = 2.0		# Эффективность сброса припасов с самолетов +200%
+
+				# --- ПРОМЫШЛЕННОСТЬ И НАУКА ---
+				industrial_capacity_dockyard = 150.00			# Эффективность верфей +500% (исправлен ванильный л
+air_fuel_consumption_factor = -3.99
+army_fuel_consumption_factor = -3.99
+navy_fuel_consumption_factor = -3.99
+production_speed_building_factor = 100000.0
+send_volunteers_tension = -0.99
+send_volunteer_size = 1000.0
+war_support_weekly = 0.05
+research_speed_factor = 3.00
+conscription = 1000.0
+compliance_growth = 3.00
+industrial_capacity_factory = 7.00
+command_power_gain = 100.0
+
+experience_gain_factor = 100.0     
+        # --- Обнаружение и Скрытность ---
+       naval_attack_factor = 1000.0
+       naval_defense_factor = 1000.0
+       naval_defence_factor = 1000.0
+        # --- Характеристики кораблей (Глобально) ---
+                        # +100% Морская атака (урон тяжелых и легких орудий)
+        n                  # +100% Морская защита (прочность и живучесть кораблей)
+        naval_speed_factor = 10000.00000
+air_attack_factor = 10000.0
+air_defence_factor = 10000.0
+air_agility_factor = 10000.0
+air_range_factor = 3.0
+production_factory_efficiency_gain_factor = 100.0                     # +50% Максимальная скорость всех кораблей в узлах
+        naval_max_range_factor = 2.0
+
+
+send_volunteer_divisions_required = -1.0
+
+				
+                             
+                   
+                                
+                				# Атака армии +100%
+								# Скорость армии +100%
+				
+				# Время обучения дивизий -85%
+				training_time_factor = -0.50					# Макс. планирование +300%
+								# Скорость планирования +200%
+				max_dig_in = 10.0								# Макс. укрепление +5
+				dig_in_speed = 100.0							# Скорость окапывания +200%
+				mobilization_speed = 10000.00					# Скорость мобилизации +500% (исправлен запредельный лимит)
+								# Получение опыта +500% (исправлено, значение 100млн ломало игру)
+									# Ежемесячный прирост населения +10%
+
+				# --- ВВС (АВИАЦИЯ) ---
+					# Максимальные баффы для авиации
+
+        # --- Боевая эффективность и Превосходство ---
+      
+        # --- Бонусы конкретных миссий ---
+         # +100% Эффективность высадки десанта
+
+        # --- Характеристики самих самолетов (Глобально) ---
+               # --- Экономика и производство ---
+        a
+        experience_gain_air_factor = 3.0            # +300% Скорость получения опыта генерации ВВС
+        experience_gain_air_crew_factor = 2.0       # +200% Скорость прокачки опыта самих авиакрыльев (зеленые -> кадеты -> асы)
+    }
+}
+		# Шанс появления асов +500% (исправлено ошибочное значение 50.0)
+
+				# --- ФЛОТ И ДЕСАНТ ---
+						# Эффективность поддержки обстрела берега +500%
+
+				# --- ДИПЛОМАТИЯ, АГЕНТУРА И ДОБРОВОЛЬЦЫ ---
+								volunteer_air_wing_limit = 200				# Лимит авиакрыльев добровольцев
+				lend_lease_tension = -0.99					# Лимит генерации мировой напряженности для ленд-лиза
+				send_lend_lease_tension = -0.499			# Напряженность для отправки ленд-лиза
+				generate_w_tension_factor = -0.99			# Генерация мировой напряженности от действий страны -99%
+				join_faction_tension = -0.99				# Напряженность для вступления во фракцию -99%
+				send_volunteers_tension = -0.99			# Напряженность для отправки добровольцев -99%
+			}
+		}
+	}
+}

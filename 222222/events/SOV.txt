@@ -1,0 +1,92 @@
+add_namespace = albania_sov
+
+# 1. Ивент для СССР: Албания просит оружие и помощь
+country_event = {
+	id = albania_sov.1
+	title = albania_sov.1.t
+	desc = albania_sov.1.d
+	picture = GFX_report_event_generic_rifles
+
+	is_triggered_only = yes
+
+	# Вариант А: СССР отправляет оружие и советников
+	option = {
+		name = albania_sov.1.a
+		ai_chance = {
+			base = 85
+			modifier = {
+				factor = 1.5
+				has_government = communism
+			}
+			modifier = {
+				factor = 0.1
+				has_opinion = { target = ALB value < -30 }
+			}
+		}
+		send_equipment = {
+			equipment = infantry_equipment
+			amount = 3000
+			target = ALB
+		}
+		send_equipment = {
+			equipment = artillery_equipment
+			amount = 200
+			target = ALB
+		}
+		add_political_power = 25
+		ALB = {
+			country_event = { id = albania_sov.2 hours = 2 }
+		}
+	}
+
+	# Вариант Б: СССР отказывает в помощи
+	option = {
+		name = albania_sov.1.b
+		ai_chance = {
+			base = 15
+		}
+		ALB = {
+			country_event = { id = albania_sov.3 hours = 2 }
+		}
+	}
+}
+
+# 2. Ответ для Албании: Советская помощь прибыла
+country_event = {
+	id = albania_sov.2
+	title = albania_sov.2.t
+	desc = albania_sov.2.d
+	picture = GFX_report_event_soviet_soldiers
+
+	is_triggered_only = yes
+
+	option = {
+		name = albania_sov.2.a
+		army_experience = 35
+		add_tech_bonus = {
+			name = ALB_soviet_advisors
+			bonus = 1.0
+			uses = 1
+			category = infantry_weapons
+		}
+		add_opinion_modifier = {
+			target = SOV
+			modifier = large_increase
+		}
+	}
+}
+
+# 3. Ответ для Албании: Москва отказала
+country_event = {
+	id = albania_sov.3
+	title = albania_sov.3.t
+	desc = albania_sov.3.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+
+	option = {
+		name = albania_sov.3.a
+		add_political_power = 25
+	}
+}

@@ -1,0 +1,185 @@
+add_namespace = albania_navy
+
+# 1. Ивент для Германии: Предложение Албании о морском сотрудничестве
+country_event = {
+	id = albania_navy.1
+	title = albania_navy.1.t
+	desc = albania_navy.1.d
+	picture = GFX_report_event_generic_naval_treaty
+
+	is_triggered_only = yes
+
+	# Вариант А: Германия соглашается (Обе страны получают бонусы)
+	option = {
+		name = albania_navy.1.a
+		ai_chance = {
+			base = 80
+			modifier = {
+				factor = 0.2
+				has_opinion = { target = ALB value < -20 } # Меньше шансов, если плохие отношения
+			}
+		}
+		navy_experience = 35
+		add_tech_bonus = {
+			name = GER_alb_naval_coop
+			bonus = 0.5
+			uses = 1
+			category = naval_equipment
+		}
+		ALB = {
+			country_event = { id = albania_navy.2 hours = 2 }
+		}
+	}
+
+	# Вариант Б: Германия отказывает
+	option = {
+		name = albania_navy.1.b
+		ai_chance = {
+			base = 20
+		}
+		ALB = {
+			country_event = { id = albania_navy.3 hours = 2 }
+		}
+	}
+}
+
+# 2. Ответ для Албании: Германия согласилась
+country_event = {
+	id = albania_navy.2
+	title = albania_navy.2.t
+	desc = albania_navy.2.d
+	picture = GFX_report_event_generic_sign_treaty1
+
+	is_triggered_only = yes
+
+	option = {
+		name = albania_navy.2.a
+		navy_experience = 50
+		add_doctrine_cost_reduction = {
+			name = ALB_ger_naval_exercises
+			cost_reduction = 0.5
+			uses = 1
+			category = naval_doctrine
+		}
+		add_tech_bonus = {
+			name = ALB_ger_naval_research
+			bonus = 1.0
+			uses = 2
+			category = naval_equipment
+		}
+		add_opinion_modifier = {
+			target = GER
+			modifier = medium_increase
+		}
+	}
+}
+
+# 3. Ответ для Албании: Германия отказала
+country_event = {
+	id = albania_navy.3
+	title = albania_navy.3.t
+	desc = albania_navy.3.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+
+	option = {
+		name = albania_navy.3.a
+		add_political_power = -15
+	}
+}
+
+# 4. Ивент для Великобритании: Морское сотрудничество и договор о взаимопомощи
+country_event = {
+	id = albania_navy.4
+	title = albania_navy.4.t
+	desc = albania_navy.4.d
+	picture = GFX_report_event_generic_naval_treaty
+
+	is_triggered_only = yes
+
+	# Вариант А: Британия соглашается (Бонусы + Взаимопомощь/Гарантии)
+	option = {
+		name = albania_navy.4.a
+		ai_chance = {
+			base = 80
+			modifier = {
+				factor = 0.2
+				has_opinion = { target = ALB value < -20 }
+			}
+		}
+		navy_experience = 35
+		add_tech_bonus = {
+			name = ENG_alb_naval_coop
+			bonus = 0.5
+			uses = 1
+			category = naval_equipment
+		}
+		give_guarantee = ALB
+		add_opinion_modifier = {
+			target = ALB
+			modifier = large_increase
+		}
+		ALB = {
+			give_guarantee = ENG
+			country_event = { id = albania_navy.5 hours = 2 }
+		}
+	}
+
+	# Вариант Б: Британия отказывает
+	option = {
+		name = albania_navy.4.b
+		ai_chance = {
+			base = 20
+		}
+		ALB = {
+			country_event = { id = albania_navy.6 hours = 2 }
+		}
+	}
+}
+
+# 5. Ответ для Албании: Лондон согласился
+country_event = {
+	id = albania_navy.5
+	title = albania_navy.5.t
+	desc = albania_navy.5.d
+	picture = GFX_report_event_generic_sign_treaty1
+
+	is_triggered_only = yes
+
+	option = {
+		name = albania_navy.5.a
+		navy_experience = 50
+		add_doctrine_cost_reduction = {
+			name = ALB_eng_naval_exercises
+			cost_reduction = 0.5
+			uses = 1
+			category = naval_doctrine
+		}
+		add_tech_bonus = {
+			name = ALB_eng_naval_research
+			bonus = 1.0
+			uses = 2
+			category = naval_equipment
+		}
+		add_opinion_modifier = {
+			target = ENG
+			modifier = large_increase
+		}
+	}
+}
+
+# 6. Ответ для Албании: Лондон отказал
+country_event = {
+	id = albania_navy.6
+	title = albania_navy.6.t
+	desc = albania_navy.6.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+
+	option = {
+		name = albania_navy.6.a
+		add_political_power = -15
+	}
+}

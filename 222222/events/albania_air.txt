@@ -1,0 +1,170 @@
+add_namespace = albania_air
+
+# 1. Ивент для СССР: Запрос Албании о развитии ВВС
+country_event = {
+	id = albania_air.1
+	title = albania_air.1.t
+	desc = albania_air.1.d
+	picture = GFX_report_event_soviet_airforce
+
+	is_triggered_only = yes
+
+	# Вариант А: СССР соглашается
+	option = {
+		name = albania_air.1.a
+		ai_chance = {
+			base = 85
+			modifier = {
+				factor = 0.2
+				has_opinion = { target = ALB value < -30 }
+			}
+		}
+		air_experience = 50
+		add_opinion_modifier = {
+			target = ALB
+			modifier = large_increase
+		}
+		ALB = {
+			country_event = { id = albania_air.2 hours = 2 }
+		}
+	}
+
+	# Вариант Б: СССР отказывает
+	option = {
+		name = albania_air.1.b
+		ai_chance = {
+			base = 15
+		}
+		ALB = {
+			country_event = { id = albania_air.3 hours = 2 }
+		}
+	}
+}
+
+# 2. Ответ для Албании: СССР присылает авиационную миссию
+country_event = {
+	id = albania_air.2
+	title = albania_air.2.t
+	desc = albania_air.2.d
+	picture = GFX_report_event_generic_sign_treaty1
+
+	is_triggered_only = yes
+
+	option = {
+		name = albania_air.2.a
+		add_popularity = {
+			ideology = communism
+			popularity = 0.25
+		}
+		air_experience = 100
+		add_ideas = ALB_soviet_air_mission
+		add_tech_bonus = {
+			name = ALB_sov_air_tech
+			bonus = 1.0
+			uses = 3
+			category = air_equipment
+		}
+		add_opinion_modifier = {
+			target = SOV
+			modifier = large_increase
+		}
+	}
+}
+
+# 3. Ответ для Албании: Москва отказала
+country_event = {
+	id = albania_air.3
+	title = albania_air.3.t
+	desc = albania_air.3.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+
+	option = {
+		name = albania_air.3.a
+		air_experience = 25
+	}
+}
+
+# 4. Ивент для Германии/Британии: Албания хочет закупить истребители
+country_event = {
+	id = albania_air.4
+	title = albania_air.4.t
+	desc = albania_air.4.d
+	picture = GFX_report_event_generic_bombers
+
+	is_triggered_only = yes
+
+	# Вариант А: Продать партию самолетов
+	option = {
+		name = albania_air.4.a
+		ai_chance = {
+			base = 85
+			modifier = {
+				factor = 0.2
+				has_opinion = { target = ALB value < -30 }
+			}
+		}
+		add_political_power = 50
+		ALB = {
+			country_event = { id = albania_air.5 hours = 2 }
+		}
+	}
+
+	# Вариант Б: Отказать в продаже
+	option = {
+		name = albania_air.4.b
+		ai_chance = {
+			base = 15
+		}
+		ALB = {
+			country_event = { id = albania_air.6 hours = 2 }
+		}
+	}
+}
+
+# 5. Ответ для Албании: Самолеты прибыли на аэродромы
+country_event = {
+	id = albania_air.5
+	title = albania_air.5.t
+	desc = albania_air.5.d
+	picture = GFX_report_event_generic_sign_treaty1
+
+	is_triggered_only = yes
+
+	option = {
+		name = albania_air.5.a
+		add_political_power = -50
+		if = {
+			limit = { has_dlc = "By Blood Alone" }
+			add_equipment_to_stockpile = {
+				type = small_plane_airframe_1
+				amount = 150
+				producer = FROM
+			}
+		}
+		else = {
+			add_equipment_to_stockpile = {
+				type = fighter_equipment_1
+				amount = 150
+				producer = FROM
+			}
+		}
+		air_experience = 35
+	}
+}
+
+# 6. Ответ для Албании: Отказ в поставке
+country_event = {
+	id = albania_air.6
+	title = albania_air.6.t
+	desc = albania_air.6.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+
+	option = {
+		name = albania_air.6.a
+		air_experience = 15
+	}
+}

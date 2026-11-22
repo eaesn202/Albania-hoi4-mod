@@ -1,0 +1,149 @@
+add_namespace = albania_ultimatum
+
+# ==========================================
+# УЛЬТИМАТУМ ГРЕЦИИ (Требование региона 185 - Эпир)
+# ==========================================
+
+# 1. Ивент, который получает Греция
+country_event = {
+	id = albania_ultimatum.1
+	title = albania_ultimatum.1.t
+	desc = albania_ultimatum.1.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+
+	# Вариант А: Греция соглашается и отдает регион
+	option = {
+		name = albania_ultimatum.1.a
+		ai_chance = {
+			base = 40
+			modifier = {
+				factor = 2
+				strength_ratio = { tag = ALB ratio < 0.8 } # Шанс выше, если Греция слабее
+			}
+		}
+		ALB = {
+			transfer_state = 185
+			add_state_core = 185
+			country_event = { id = albania_ultimatum.2 hours = 2 }
+		}
+	}
+
+	# Вариант Б: Греция отказывает
+	option = {
+		name = albania_ultimatum.1.b
+		ai_chance = {
+			base = 60
+		}
+		ALB = {
+			country_event = { id = albania_ultimatum.3 hours = 2 }
+		}
+	}
+}
+
+# 2. Ответ для Албании: Греция приняла ультиматум
+country_event = {
+	id = albania_ultimatum.2
+	title = albania_ultimatum.2.t
+	desc = albania_ultimatum.2.d
+	picture = GFX_report_event_generic_sign_treaty1
+
+	is_triggered_only = yes
+
+	option = {
+		name = albania_ultimatum.2.a
+	}
+}
+
+# 3. Ответ для Албании: Греция отказала (Даем цель войны)
+country_event = {
+	id = albania_ultimatum.3
+	title = albania_ultimatum.3.t
+	desc = albania_ultimatum.3.d
+	picture = GFX_report_event_generic_army
+
+	is_triggered_only = yes
+
+	option = {
+		name = albania_ultimatum.3.a
+		create_wargoal = {
+			type = take_state_focus
+			target = GRE
+			generator = { 185 }
+		}
+	}
+}
+
+# ==========================================
+# УЛЬТИМАТУМ БОЛГАРИИ (Требование стать марионеткой)
+# ==========================================
+
+# 4. Ивент, который получает Болгария
+country_event = {
+	id = albania_ultimatum.4
+	title = albania_ultimatum.4.t
+	desc = albania_ultimatum.4.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+
+	# Вариант А: Болгария становится марионеткой
+	option = {
+		name = albania_ultimatum.4.a
+		ai_chance = {
+			base = 35
+			modifier = {
+				factor = 2
+				strength_ratio = { tag = ALB ratio < 0.7 }
+			}
+		}
+		ALB = {
+			puppet = BUL
+			country_event = { id = albania_ultimatum.5 hours = 2 }
+		}
+	}
+
+	# Вариант Б: Болгария отказывает
+	option = {
+		name = albania_ultimatum.4.b
+		ai_chance = {
+			base = 65
+		}
+		ALB = {
+			country_event = { id = albania_ultimatum.6 hours = 2 }
+		}
+	}
+}
+
+# 5. Ответ для Албании: Болгария подчиняется
+country_event = {
+	id = albania_ultimatum.5
+	title = albania_ultimatum.5.t
+	desc = albania_ultimatum.5.d
+	picture = GFX_report_event_generic_sign_treaty2
+
+	is_triggered_only = yes
+
+	option = {
+		name = albania_ultimatum.5.a
+	}
+}
+
+# 6. Ответ для Албании: Болгария отказала (Даем цель войны на марионетку)
+country_event = {
+	id = albania_ultimatum.6
+	title = albania_ultimatum.6.t
+	desc = albania_ultimatum.6.d
+	picture = GFX_report_event_generic_army
+
+	is_triggered_only = yes
+
+	option = {
+		name = albania_ultimatum.6.a
+		create_wargoal = {
+			type = puppet_wargoal_focus
+			target = BUL
+		}
+	}
+}
